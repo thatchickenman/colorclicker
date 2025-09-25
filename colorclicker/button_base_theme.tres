@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://cjr4gxvpblufv"]
+
+[resource]
+Button/styles/hover = null
+Button/styles/normal = null
+Button/styles/pressed = null

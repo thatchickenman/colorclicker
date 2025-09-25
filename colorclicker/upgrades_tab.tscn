@@ -1,0 +1,58 @@
+[gd_scene load_steps=2 format=3 uid="uid://b7cp7riunnmfo"]
+
+[ext_resource type="Script" uid="uid://bqgil5f1jbr4k" path="res://upgrades_tab.gd" id="1_2ytsn"]
+
+[node name="upgrades_tab" type="Node2D"]
+script = ExtResource("1_2ytsn")
+
+[node name="game_tabs" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="main_game_tab_button" type="Button" parent="game_tabs"]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+text = "Main Game"
+
+[node name="upgrades_tab_button" type="Button" parent="game_tabs"]
+layout_mode = 0
+offset_left = 128.0
+offset_right = 256.0
+offset_bottom = 32.0
+disabled = true
+text = "Upgrades"
+
+[node name="background" type="ColorRect" parent="."]
+show_behind_parent = true
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0.44291076, 0.44291076, 0.44291073, 1)
+metadata/_edit_lock_ = true
+
+[node name="upgrade_buttons" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="red_click_upgrade1" type="Button" parent="upgrade_buttons"]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 64.0
+offset_right = 256.0
+offset_bottom = 128.0
+
+[node name="red_click_upgrade2" type="Button" parent="upgrade_buttons"]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 192.0
+offset_right = 256.0
+offset_bottom = 256.0
+
+[connection signal="pressed" from="game_tabs/main_game_tab_button" to="." method="_on_main_game_tab_button_pressed"]
+[connection signal="pressed" from="upgrade_buttons/red_click_upgrade1" to="." method="_on_red_click_upgrade_1_pressed"]
+[connection signal="pressed" from="upgrade_buttons/red_click_upgrade2" to="." method="_on_red_click_upgrade_2_pressed"]

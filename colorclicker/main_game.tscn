@@ -1,0 +1,56 @@
+[gd_scene load_steps=3 format=3 uid="uid://d1ws0unvk502m"]
+
+[ext_resource type="Script" uid="uid://dexsweyvyaymg" path="res://main_game.gd" id="1_1oj5k"]
+[ext_resource type="Theme" uid="uid://bikh6dapmxeia" path="res://red_button_theme.tres" id="2_yx7mw"]
+
+[node name="main_game" type="Node2D"]
+script = ExtResource("1_1oj5k")
+
+[node name="game_tabs" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="main_game_tab_button" type="Button" parent="game_tabs"]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 32.0
+disabled = true
+text = "Main Game"
+
+[node name="upgrades_tab_button" type="Button" parent="game_tabs"]
+layout_mode = 0
+offset_left = 128.0
+offset_right = 256.0
+offset_bottom = 32.0
+text = "Upgrades"
+
+[node name="background" type="ColorRect" parent="."]
+show_behind_parent = true
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0.44291076, 0.44291076, 0.44291073, 1)
+metadata/_edit_lock_ = true
+
+[node name="color_buttons" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme = ExtResource("2_yx7mw")
+
+[node name="red_button" type="Button" parent="color_buttons"]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 128.0
+offset_right = 192.0
+offset_bottom = 192.0
+tooltip_text = "+1 Red Per Click"
+theme = ExtResource("2_yx7mw")
+theme_override_font_sizes/font_size = 14
+clip_text = true
+
+[connection signal="pressed" from="game_tabs/upgrades_tab_button" to="." method="_on_upgrades_tab_button_pressed"]
+[connection signal="pressed" from="color_buttons/red_button" to="." method="_on_red_button_pressed"]
